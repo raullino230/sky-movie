@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <title>Sky Movies</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home_login.css') }}">
+
+
+<body>  
+        <section id="login">
+            <h1 id="titulo">Login</h1>
+
+           <form method="POST">
+             <input type="email" name="email" placeholder="insira seu email">
+
+             <input type="password" name="password" placeholder="insira sua senha">
+
+             <button type="submit">
+                Entrar
+             </button>
+
+            </form>
+
+            {% if error %}
+            <p>{{ error }}</p>
+            {% endif %}
+
+            <p id="texto">Caso você não tenha um login <a href="cadastro" target="blank" >clique aqui</a></p>
+            
+        </section>
+        <figure>
+     <img src="{{ url_for('static', filename='ChatGPT Image 9 de jun. de 2026, 16_05_18.png') }}">
+        </figure>
+    <footer>
+            <p class="paragrafo-footer">&copy sky movies. Todos os direitos reservados @2026</p>            
+    </footer>   
+</body>
+
+</html>

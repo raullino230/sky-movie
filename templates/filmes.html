@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Sky Movies</title>
+
+
+<style>
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial;
+}
+
+
+.lista-filmes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+
+.card {
+    width: 160px;
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+.card img {
+    width: 150px;
+    height: 220px;
+    object-fit: cover;
+}
+
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>🎬 Sky Movies</h1>
+
+
+
+{% for categoria, filmes_categoria in filmes.items() %}
+
+
+
+<h2>{{ categoria }}</h2>
+
+
+
+<div class="lista-filmes">
+
+
+
+{% for filme in filmes_categoria %}
+
+
+
+<div class="card">
+
+
+
+<a href="/categoria/{{ filme.imdbID }}">
+
+
+
+{% if filme.Poster != "N/A" %}
+
+
+<img src="{{ filme.Poster }}" alt="sem imagem">
+
+
+{% else %}
+
+
+<img src="https://via.placeholder.com/150x220?text=Sem+Imagem">
+
+
+{% endif %}
+
+
+
+<h3>{{ filme.Title }}</h3>
+
+
+
+</a>
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</body>
+
+</html>

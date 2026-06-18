@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Sky Movies</title>
+
+
+</head>
+
+
+<body>
+
+
+
+    <h1>{{ filme.Title }}</h1>
+
+
+
+    {% if filme.Poster != "N/A" %}
+
+    <img src="{{ filme.Poster }}" width="250">
+
+    {% endif %}
+
+
+
+
+    <h2>Descrição</h2>
+
+    <p>{{ filme.Plot }}</p>
+
+
+
+    <h2>Gênero</h2>
+
+    <p>{{ filme.Genre }}</p>
+
+
+
+    <h2>Ano</h2>
+
+    <p>{{ filme.Year }}</p>
+
+
+
+    <h2>Ator(es)</h2>
+
+    <p>{{ filme.Actors }}</p>
+
+
+
+    <a href="/filmes">⬅ Voltar</a>
+
+
+
+</body>
+
+
+</html>
